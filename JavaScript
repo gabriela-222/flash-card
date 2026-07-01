@@ -1,0 +1,11 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Seleciona todos os elementos de flashcard criados no HTML
+    const cards = document.querySelectorAll('.flashcard');
+
+    cards.forEach(card => {
+        // Adiciona o evento de clique para cada um deles
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+        });
+    });
+});

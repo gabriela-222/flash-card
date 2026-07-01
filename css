@@ -1,0 +1,148 @@
+:root {
+    --bg-dark: #120c24;
+    --bg-card-front: linear-gradient(135deg, #441dfc, #1d0fa7);
+    --color-mito: #e63946;
+    --color-verdade: #2a9d8f;
+    --color-accent: #fca311;
+    --text-white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    color: var(--color-accent);
+    text-shadow: 3px 3px 0px #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.main-header p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* Grid de Organização dos Cards */
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    flex-grow: 1;
+}
+
+/* Estrutura do Card Flipper */
+.flashcard {
+    height: 250px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Classe aplicada via JavaScript para rotacionar */
+.flashcard.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border: 4px solid #000;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+}
+
+/* Estilo da Frente */
+.card-front {
+    background: var(--bg-card-front);
+}
+
+.card-category {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    background-color: var(--color-accent);
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.card-question {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.card-hint {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* Estilo do Verso (Mito ou Verdade) */
+.card-back {
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: 15px;
+}
+
+.card-back h3 {
+    font-size: 2rem;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.card-back p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.card-back.mito {
+    background: linear-gradient(135deg, var(--color-mito), #8b0000);
+}
+
+.card-back.verdade {
+    background: linear-gradient(135deg, var(--color-verdade), #114b43);
+}
+
+.main-footer {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    opacity: 0.5;
+}
